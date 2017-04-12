@@ -135,7 +135,7 @@ public class MybatisSampleApplication {
     }
 
     @Bean
-    CommandLineRunner runSample() {
+    CommandLineRunner sampleCommandLineRunner() {
         return (args) -> System.out.println(this.cityMapper.findByState("CA"));
     }
 
