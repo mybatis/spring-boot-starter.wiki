@@ -37,7 +37,7 @@ INSERT INTO city (name, state, country) VALUES ('San Francisco', 'CA', 'US');
 Create the `City` class.
 
 ```java
-package com.example;
+package com.example.mybatissample;
 
 import java.io.Serializable;
 
@@ -95,7 +95,7 @@ public class City implements Serializable {
 Create the `CityMapper` interface for annotation driven.
 
 ```java
-package com.example;
+package com.example.mybatissample;
 
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
@@ -114,7 +114,7 @@ public interface CityMapper {
 Add a bean definition that implements the `CommandLineRunner` interface at the `MybatisSampleApplication` class and call a mapper method.
 
 ```java
-package com.example;
+package com.example.mybatissample;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
