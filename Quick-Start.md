@@ -34,7 +34,7 @@ INSERT INTO city (name, state, country) VALUES ('San Francisco', 'CA', 'US');
 
 ### Create a domain class
 
-Create the `City` class.
+Create the `City` class(`src/main/java/com/example/mybatissample/City.java`).
 
 ```java
 package com.example.mybatissample;
@@ -92,7 +92,7 @@ public class City implements Serializable {
 
 ### Create a mapper interface
 
-Create the `CityMapper` interface for annotation driven.
+Create the `CityMapper` interface(`src/main/java/com/example/mybatissample/CityMapper.java`) for annotation driven.
 
 ```java
 package com.example.mybatissample;
@@ -111,7 +111,7 @@ public interface CityMapper {
 
 ### Modify a spring boot application class
 
-Add a bean definition that implements the `CommandLineRunner` interface at the `MybatisSampleApplication` class and call a mapper method.
+Add a bean definition that implements the `CommandLineRunner` interface at the `MybatisSampleApplication` class(`src/main/java/com/example/mybatissample/MybatisSampleApplication.java`) and call a mapper method.
 
 ```java
 package com.example.mybatissample;
