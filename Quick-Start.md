@@ -18,19 +18,15 @@ $ curl -s https://start.spring.io/starter.tgz\
 Create a sql file(`src/main/resources/schema.sql`) to generate the city table.
 
 ```sql
-CREATE TABLE city (
-    id INT PRIMARY KEY auto_increment,
-    name VARCHAR,
-    state VARCHAR,
-    country VARCHAR
+CREATE TABLE city
+(
+  id      INT PRIMARY KEY auto_increment,
+  name    VARCHAR,
+  state   VARCHAR,
+  country VARCHAR
 );
 ```
 
-Create a sql file(`src/main/resources/data.sql`) to import demo data into the city table.
-
-```sql
-INSERT INTO city (name, state, country) VALUES ('San Francisco', 'CA', 'US');
-```
 
 ### Create a domain class
 
@@ -39,53 +35,49 @@ Create the `City` class(`src/main/java/com/example/mybatissample/City.java`).
 ```java
 package com.example.mybatissample;
 
-import java.io.Serializable;
+public class City {
 
-public class City implements Serializable {
+  private Long id;
+  private String name;
+  private String state;
+  private String country;
 
-    private static final long serialVersionUID = 1L;
+  public Long getId() {
+    return this.id;
+  }
 
-    private Long id;
-    private String name;
-    private String state;
-    private String country;
+  public void setId(Long id) {
+    this.id = id;
+  }
 
-    public Long getId() {
-        return this.id;
-    }
+  public String getName() {
+    return this.name;
+  }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+  public void setName(String name) {
+    this.name = name;
+  }
 
-    public String getName() {
-        return this.name;
-    }
+  public String getState() {
+    return this.state;
+  }
 
-    public void setName(String name) {
-        this.name = name;
-    }
+  public void setState(String state) {
+    this.state = state;
+  }
 
-    public String getState() {
-        return this.state;
-    }
+  public String getCountry() {
+    return this.country;
+  }
 
-    public void setState(String state) {
-        this.state = state;
-    }
+  public void setCountry(String country) {
+    this.country = country;
+  }
 
-    public String getCountry() {
-        return this.country;
-    }
-
-    public void setCountry(String country) {
-        this.country = country;
-    }
-
-    @Override
-    public String toString() {
-        return getId() + "," + getName() + "," + getState() + "," + getCountry();
-    }
+  @Override
+  public String toString() {
+    return getId() + "," + getName() + "," + getState() + "," + getCountry();
+  }
 
 }
 ```
@@ -97,14 +89,20 @@ Create the `CityMapper` interface(`src/main/java/com/example/mybatissample/CityM
 ```java
 package com.example.mybatissample;
 
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Options;
 import org.apache.ibatis.annotations.Select;
 
 @Mapper
 public interface CityMapper {
 
-    @Select("SELECT id, name, state, country FROM city WHERE state = #{state}")
-    City findByState(String state);
+  @Insert("INSERT INTO city (name, state, country) VALUES(#{name}, #{state}, #{country})")
+  @Options(useGeneratedKeys = true, keyProperty = "id")
+  void insert(City city);
+
+  @Select("SELECT id, name, state, country FROM city WHERE id = #{id}")
+  City findById(long id);
 
 }
 ```
@@ -124,23 +122,29 @@ import org.springframework.context.annotation.Bean;
 @SpringBootApplication
 public class MybatisSampleApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(MybatisSampleApplication.class, args);
-    }
+  public static void main(String[] args) {
+    SpringApplication.run(MybatisSampleApplication.class, args);
+  }
 
-    private final CityMapper cityMapper;
+  private final CityMapper cityMapper;
 
-    public MybatisSampleApplication(CityMapper cityMapper) {
-        this.cityMapper = cityMapper;
-    }
+  public MybatisSampleApplication(CityMapper cityMapper) {
+    this.cityMapper = cityMapper;
+  }
 
-    @Bean
-    CommandLineRunner sampleCommandLineRunner() {
-        return (args) -> System.out.println(this.cityMapper.findByState("CA"));
-    }
+  @Bean
+  CommandLineRunner sampleCommandLineRunner() {
+    return args -> {
+      City city = new City();
+      city.setName("San Francisco");
+      city.setState("CA");
+      city.setCountry("US");
+      cityMapper.insert(city);
+      System.out.println(this.cityMapper.findById(city.getId()));
+    };
+  }
 
 }
-
 ```
 
 ### Run a spring boot application
@@ -164,9 +168,28 @@ $ ./mvnw spring-boot:run
 ...
 ```
 
-Also, you can package to a jar file and run using java command as follow:
+Also, you can package(with test) to a jar file and run using java command as follow:
 
 ```
 $ ./mvnw package
+...
+1,San Francisco,CA,US
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.421 s - in com.example.mybatissample.MybatisSampleApplicationTests
+...
+```
+
+```
 $ java -jar target/mybatis-sample-0.0.1-SNAPSHOT.jar
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::        (vx.x.x.RELEASE)
+
+...
+1,San Francisco,CA,US
+...
 ```
