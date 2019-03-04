@@ -147,6 +147,37 @@ public class MybatisSampleApplication {
 }
 ```
 
+### Modify a spring boot application test class
+
+Add assertion at the `MybatisSampleApplicationTests` class(`src/test/java/com/example/mybatissample/MybatisSampleApplicationTests.java`) and call a mapper method.
+
+```java
+package com.example.mybatissample;
+
+import org.junit.ClassRule;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.rule.OutputCapture;
+import org.springframework.test.context.junit4.SpringRunner;
+
+import static org.hamcrest.Matchers.containsString;
+
+@RunWith(SpringRunner.class)
+@SpringBootTest
+public class MybatisSampleApplicationTests {
+
+  @ClassRule
+  public static OutputCapture out = new OutputCapture();
+
+  @Test
+  public void contextLoads() {
+    out.expect(containsString("1,San Francisco,CA,US"));
+  }
+
+}
+```
+
 ### Run a spring boot application
 
 Run a created application using the Spring Boot Maven Plugin.
