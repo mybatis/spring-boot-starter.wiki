@@ -155,10 +155,10 @@ Add assertion at the `MybatisSampleApplicationTests` class(`src/test/java/com/ex
 package com.example.mybatissample;
 
 import org.junit.ClassRule;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.rule.OutputCapture;
+import org.springframework.boot.test.system.OutputCaptureRule;
 import org.springframework.test.context.junit4.SpringRunner;
 
 import static org.hamcrest.Matchers.containsString;
@@ -168,7 +168,7 @@ import static org.hamcrest.Matchers.containsString;
 public class MybatisSampleApplicationTests {
 
   @ClassRule
-  public static OutputCapture out = new OutputCapture();
+  public static OutputCaptureRule out = new OutputCaptureRule();
 
   @Test
   public void contextLoads() {
