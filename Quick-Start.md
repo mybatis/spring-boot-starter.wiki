@@ -2,7 +2,7 @@ Let's create a MyBatis Spring Boot Application quickly using the [SPRING INITIAL
 
 ### Create a project
 
-Create a Spring Boot standalone application for MyBatis + H2 Database using following command (or the SPRING INITIALIZR UI).
+Create a Spring Boot standalone application for MyBatis + H2 Database using following command (or the [SPRING INITIALIZR UI]((https://start.spring.io/#!type=maven-project&language=java&packaging=jar&jvmVersion=1.8&groupId=com.example&artifactId=mybatis-sample&name=mybatis-sample&description=Demo%20project%20for%20Spring%20Boot&packageName=com.example.mybatissample&dependencies=mybatis,h2))).
 
 ```
 $ curl -s https://start.spring.io/starter.tgz\
