@@ -154,25 +154,20 @@ Add assertion at the `MybatisSampleApplicationTests` class(`src/test/java/com/ex
 ```java
 package com.example.mybatissample;
 
-import org.junit.ClassRule;
+import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.system.OutputCaptureRule;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 
-import static org.hamcrest.Matchers.containsString;
-
-@RunWith(SpringRunner.class)
+@ExtendWith(OutputCaptureExtension.class)
 @SpringBootTest
-public class MybatisSampleApplicationTests {
-
-  @ClassRule
-  public static OutputCaptureRule out = new OutputCaptureRule();
+class MybatisSampleApplicationTests {
 
   @Test
-  public void contextLoads() {
-    out.expect(containsString("1,San Francisco,CA,US"));
+  void contextLoads(CapturedOutput output) {
+    Assertions.assertThat(output.getOut()).contains("1,San Francisco,CA,US");
   }
 
 }
@@ -192,7 +187,7 @@ $ ./mvnw spring-boot:run
  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
- :: Spring Boot ::        (vx.x.x.RELEASE)
+ :: Spring Boot ::        (vx.x.x)
 
 ...
 1,San Francisco,CA,US
@@ -205,7 +200,7 @@ Also, you can package(with test) to a jar file and run using java command as fol
 $ ./mvnw package
 ...
 1,San Francisco,CA,US
-[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.421 s - in com.example.mybatissample.MybatisSampleApplicationTests
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.685 s - in com.example.mybatissample.MybatisSampleApplicationTests
 ...
 ```
 
@@ -218,7 +213,7 @@ $ java -jar target/mybatis-sample-0.0.1-SNAPSHOT.jar
  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
   '  |____| .__|_| |_|_| |_\__, | / / / /
  =========|_|==============|___/=/_/_/_/
- :: Spring Boot ::        (vx.x.x.RELEASE)
+ :: Spring Boot ::        (vx.x.x)
 
 ...
 1,San Francisco,CA,US
