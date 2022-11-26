@@ -10,6 +10,7 @@ $ curl -s https://start.spring.io/starter.tgz\
        -d artifactId=mybatis-sample\
        -d dependencies=mybatis,h2\
        -d baseDir=mybatis-sample\
+       -d type=maven-project\
        | tar -xzvf -
 ```
 
