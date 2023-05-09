@@ -357,7 +357,7 @@ If you want to write SQLs using XML file, you should modify the `native-maven-pl
   <artifactId>native-maven-plugin</artifactId>
   <configuration>
     <buildArgs combine.children="append">
-      <buildArg>--enable-url-protocols=http</buildArg> <!-- ★★★Need specify★★★ -->
+      <buildArg>--enable-url-protocols=http</buildArg> <!-- ★★★Need to specify★★★ -->
     </buildArgs>
   </configuration>
 </plugin>
