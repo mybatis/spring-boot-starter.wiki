@@ -1,4 +1,4 @@
-This class is a configuration class for building a native image with MyBatis. If you want to use the MyBatis on Native image, please this class copy to you application.
+This class is a configuration class for building a native image with MyBatis. If you want to use the MyBatis on Native image, please this class copy to your application.
 
 > **NOTE:**
 >
