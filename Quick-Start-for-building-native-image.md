@@ -91,7 +91,7 @@ Caused by: java.lang.NullPointerException: null
 
 ### Create a configuration class
 
-Create the [`MyBatisNativeConfiguration`](https://github.com/mybatis/spring-boot-starter/wiki/MyBatisNativeConfiguration.java) class(as `src/main/com/example/mybatisnativesample/MyBatisNativeConfiguration.java`) for building a native image and rebuild a native image.
+Create the [`MyBatisNativeConfiguration`](https://github.com/mybatis/spring-boot-starter/wiki/MyBatisNativeConfiguration.java) class(`src/main/com/example/mybatisnativesample/MyBatisNativeConfiguration.java`) for building a native image and rebuild a native image.
 
 ```
 ./mvnw -Pnative clean native:compile
