@@ -1,13 +1,13 @@
 Let's create a MyBatis Spring Boot Application with quickly using the SPRING INITIALIZR.
 
-### Pre conditions
+## Pre conditions
 
 You need to install [GraalVM](https://github.com/graalvm/graalvm-ce-builds/releases) and need to following environment variables are defined.
 
 * `JAVA_HOME`
 * `GRAALVM_HOME`
 
-### Create a project
+## Create a project
 
 Create a Spring Boot standalone application for MyBatis + H2 Database using following command (or the [SPRING INITIALIZR UI](https://start.spring.io/#!type=maven-project&artifactId=mybatis-native-sample&name=mybatis-native-sample&dependencies=mybatis,h2)).
 
@@ -21,7 +21,7 @@ curl -s https://start.spring.io/starter.tgz\
      | tar -xzvf - && cd mybatis-native-sample
 ```
 
-### Build on Docker container
+## Build on Docker container
 
 You can use the Docker container for building as follow:
 
@@ -89,7 +89,7 @@ Caused by: java.lang.NullPointerException: null
 	... 14 common frames omitted
 ```
 
-### Create a configuration class
+## Create a configuration class
 
 Create the [`MyBatisNativeConfiguration`](https://github.com/mybatis/spring-boot-starter/wiki/MyBatisNativeConfiguration.java) class(`src/main/com/example/mybatisnativesample/MyBatisNativeConfiguration.java`) for building a native image and rebuild a native image.
 
@@ -120,7 +120,7 @@ You can run a native image successfully as follow:
 ```
 
 
-### Create sql files
+## Create sql files
 
 Create an sql file(`src/main/resources/schema.sql`) to generate the city table.
 
@@ -134,7 +134,7 @@ CREATE TABLE city
 );
 ```
 
-### Create a domain class
+## Create a domain class
 
 Create the `City` class(`src/main/java/com/example/mybatisnativesample/City.java`).
 
@@ -188,7 +188,7 @@ public class City {
 }
 ```
 
-### Create a mapper interface
+## Create a mapper interface
 
 Create the `CityMapper` interface(`src/main/java/com/example/mybatisnativesample/CityMapper.java`) for annotation driven.
 
@@ -213,7 +213,7 @@ public interface CityMapper {
 }
 ```
 
-### Modify a spring boot application class
+## Modify a spring boot application class
 
 Add a bean definition that implements the `CommandLineRunner` interface at the `MybatisSampleApplication` class(`src/main/java/com/example/mybatisnativesample/MybatisNativeSampleApplication.java`) and call a mapper method.
 
@@ -253,9 +253,9 @@ public class MybatisNativeSampleApplication {
 }
 ```
 
-### Run a spring boot application
+## Run a spring boot application
 
-#### Using spring-boot:run
+### Using spring-boot:run
 
 At first, run an application using the Spring Boot Maven Plugin.
 
@@ -285,7 +285,7 @@ At first, run an application using the Spring Boot Maven Plugin.
 ...
 ```
 
-#### Using native-image and executable jar
+### Using native-image and executable jar
 
 Also, you can package to a native-image and an executable jar file as follow:
 
