@@ -345,9 +345,9 @@ java -jar target/mybatis-native-sample-0.0.1-SNAPSHOT.jar
 2023-05-09T00:10:28.890Z  INFO 1297 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
 ```
 
-## Appendix
+# Appendix
 
-### How to use XML based Mapper
+## How to use XML based Mapper
 
 If you want to write SQLs using XML file, you should modify the `native-maven-plugin`'s configuration in `pom.xml` as follow:
 
