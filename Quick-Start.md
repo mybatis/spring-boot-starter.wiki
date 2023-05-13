@@ -1,6 +1,6 @@
 Let's create a MyBatis Spring Boot Application quickly using the [SPRING INITIALIZR](https://start.spring.io/).
 
-### Create a project
+## Create a project
 
 Create a Spring Boot standalone application for MyBatis + H2 Database using following command (or the [SPRING INITIALIZR UI](https://start.spring.io/#!groupId=com.example&artifactId=mybatis-sample&name=mybatis-sample&packageName=com.example.mybatissample&dependencies=mybatis,h2)).
 
@@ -14,7 +14,7 @@ $ curl -s https://start.spring.io/starter.tgz\
        | tar -xzvf -
 ```
 
-### Create sql files
+## Create sql files
 
 Create a sql file(`src/main/resources/schema.sql`) to generate the city table.
 
@@ -29,7 +29,7 @@ CREATE TABLE city
 ```
 
 
-### Create a domain class
+## Create a domain class
 
 Create the `City` class(`src/main/java/com/example/mybatissample/City.java`).
 
@@ -83,7 +83,7 @@ public class City {
 }
 ```
 
-### Create a mapper interface
+## Create a mapper interface
 
 Create the `CityMapper` interface(`src/main/java/com/example/mybatissample/CityMapper.java`) for annotation driven.
 
@@ -108,7 +108,7 @@ public interface CityMapper {
 }
 ```
 
-### Modify a spring boot application class
+## Modify a spring boot application class
 
 Add a bean definition that implements the `CommandLineRunner` interface at the `MybatisSampleApplication` class(`src/main/java/com/example/mybatissample/MybatisSampleApplication.java`) and call a mapper method.
 
@@ -148,7 +148,7 @@ public class MybatisSampleApplication {
 }
 ```
 
-### Modify a spring boot application test class
+## Modify a spring boot application test class
 
 Add assertion at the `MybatisSampleApplicationTests` class(`src/test/java/com/example/mybatissample/MybatisSampleApplicationTests.java`) and call a mapper method.
 
@@ -174,7 +174,7 @@ class MybatisSampleApplicationTests {
 }
 ```
 
-### Run a spring boot application
+## Run a spring boot application
 
 Run a created application using the Spring Boot Maven Plugin.
 
