@@ -368,3 +368,15 @@ And you need to run the native image with `-Djavax.xml.accessExternalDTD=all` as
 ```
 ./target/mybatis-native-sample -Djavax.xml.accessExternalDTD=all
 ```
+
+## How to use @MapperScan
+
+If you want to scan mappers using `@MapperScan`, you should be specified either the `sqlSessionTemplateRef` or `sqlSessionFactoryRef` as follows:
+
+ ```java
+@MapperScan(basePackages = "com.example.mybatisnativesample.mapper", sqlSessionTemplateRef = "sqlSessionTemplate")
+@SpringBootApplication
+public class MybatisNativeSampleApplication {
+  // ...
+}
+```
