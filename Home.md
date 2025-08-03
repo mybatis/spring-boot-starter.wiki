@@ -7,4 +7,4 @@ See https://central.sonatype.org/publish/publish-portal-snapshots/#consuming-sna
 
 # Support Spring Boot 4
 
-We develop on [4.0.x.dev](https://github.com/mybatis/spring-boot-starter/tree/4.0.x.dev) branch unitl release Spring Boot 4.0 GA and publish it to Central Portal Snapshots repository.
+We develop on [4.0.x.dev](https://github.com/mybatis/spring-boot-starter/tree/4.0.x.dev) branch unitl release the Spring Boot 4.0 GA version and publish it to Central Portal Snapshots repository.
